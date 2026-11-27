@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b0610">
+<title>Для тебя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Marck+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <!-- 1. Пароль -->
+  <section class="screen active" id="lock">
+    <h1>Дата начала наших отношений</h1>
+    <p class="hint">ДД.ММ.ГГГГ</p>
+    <div class="dots" id="dots">
+      <b></b><b></b><i>.</i><b></b><b></b><i>.</i><b></b><b></b><b></b><b></b>
+    </div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <span></span><button data-k="0">0</button><button data-k="del" aria-label="Стереть">⌫</button>
+    </div>
+  </section>
+
+  <!-- 2. Конверт №1 -->
+  <section class="screen" id="env1">
+    <button class="envelope" data-next="letter" aria-label="Открыть конверт">
+      <span class="env-back"></span><span class="env-letter"></span><span class="env-front"></span>
+      <span class="env-flap"></span><span class="env-seal">♥</span>
+    </button>
+    <p class="hint">нажми на конверт</p>
+  </section>
+
+  <!-- 3. Письмо -->
+  <section class="screen" id="letter">
+    <article class="paper" id="paper"></article>
+    <button class="btn" id="toEnv2">Дальше</button>
+  </section>
+
+  <!-- 4. Конверт №2 -->
+  <section class="screen" id="env2">
+    <button class="envelope" data-next="photo" aria-label="Открыть второй конверт">
+      <span class="env-back"></span><span class="env-letter"></span><span class="env-front"></span>
+      <span class="env-flap"></span><span class="env-seal">♥</span>
+    </button>
+    <p class="hint">есть ещё кое-что</p>
+  </section>
+
+  <!-- 5. Фото -->
+  <section class="screen" id="photo">
+    <div class="frame" id="frame"><div class="mat">
+      <img id="img" alt="Наше фото">
+      <div class="noimg">фото</div>
+    </div></div>
+    <p class="caption" id="caption"></p>
+  </section>
+
+  <!-- Окно неверного пароля -->
+  <div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalText">
+    <div class="modal-box">
+      <p id="modalText"></p>
+      <button class="btn" id="modalOk">Ок</button>
+    </div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
